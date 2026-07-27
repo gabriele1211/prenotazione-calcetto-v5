@@ -1239,3 +1239,19 @@ input:invalid:not(:placeholder-shown) { border-color: #d98b84; }
     width: min(100% - 24px, 1120px);
   }
 }
+
+
+/* Versione 5.2.1 - descrizione leggibile della data */
+.date-description {
+  margin-top: 7px;
+  min-height: 1.35em;
+  font-size: 0.94rem;
+  font-weight: 700;
+  color: #24513a;
+}
+
+@media (max-width: 600px) {
+  .date-description {
+    font-size: 0.9rem;
+  }
+}

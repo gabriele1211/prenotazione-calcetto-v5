@@ -1,4 +1,4 @@
-CAMPO EX VELODROMO — VERSIONE 5.2.0
+CAMPO EX VELODROMO — VERSIONE 5.2.1
 
 Versione pronta per la distribuzione.
 
@@ -24,3 +24,10 @@ Deve essere già stata applicata la migrazione del costo storico:
 sql/06_costo_storico_v5_1_5.sql
 oppure:
 sql/07_upgrade_versione_5_2_0.sql
+
+
+NOVITÀ 5.2.1
+Sotto il campo Data viene mostrata una descrizione leggibile:
+- Oggi (giorno della settimana) data completa;
+- Domani (giorno della settimana) data completa;
+- per gli altri giorni: giorno della settimana e data completa.
