@@ -23,7 +23,8 @@ let italianMunicipalityNames = [];
 let municipalitiesReady = false;
 let municipalitySelectionConfirmed = false;
 let weatherSelectionToken = 0;
-const BOOKING_DRAFT_KEY = "orione-booking-draft-v520";
+const BOOKING_DRAFT_KEY = "orione-booking-draft-v522";
+const LEGACY_BOOKING_DRAFT_KEY = "orione-booking-draft-v520";
 let restoringBookingDraft = false;
 
 
@@ -85,7 +86,7 @@ function bookingDraftPayload() {
 function saveBookingDraft() {
   if (restoringBookingDraft) return;
   try {
-    localStorage.setItem(BOOKING_DRAFT_KEY, JSON.stringify(bookingDraftPayload()));
+    sessionStorage.setItem(BOOKING_DRAFT_KEY, JSON.stringify(bookingDraftPayload()));
   } catch (error) {
     console.warn("Salvataggio temporaneo modulo non riuscito:", error);
   }
@@ -93,10 +94,23 @@ function saveBookingDraft() {
 
 function readBookingDraft() {
   try {
-    const draft = JSON.parse(localStorage.getItem(BOOKING_DRAFT_KEY) || "null");
+    let serializedDraft = sessionStorage.getItem(BOOKING_DRAFT_KEY);
+
+    // Recupera una bozza creata dalla 5.2.0/5.2.1 e la sposta nella memoria
+    // della sola scheda, così i dati del documento non restano sul dispositivo.
+    if (!serializedDraft) {
+      serializedDraft = localStorage.getItem(LEGACY_BOOKING_DRAFT_KEY);
+      if (serializedDraft) {
+        sessionStorage.setItem(BOOKING_DRAFT_KEY, serializedDraft);
+        localStorage.removeItem(LEGACY_BOOKING_DRAFT_KEY);
+      }
+    }
+
+    const draft = JSON.parse(serializedDraft || "null");
     if (!draft?.savedAt) return null;
     if (Date.now() - draft.savedAt > 12 * 60 * 60 * 1000) {
-      localStorage.removeItem(BOOKING_DRAFT_KEY);
+      sessionStorage.removeItem(BOOKING_DRAFT_KEY);
+      localStorage.removeItem(LEGACY_BOOKING_DRAFT_KEY);
       return null;
     }
     return draft;
@@ -107,8 +121,39 @@ function readBookingDraft() {
 
 function clearBookingDraft() {
   try {
-    localStorage.removeItem(BOOKING_DRAFT_KEY);
+    sessionStorage.removeItem(BOOKING_DRAFT_KEY);
+    localStorage.removeItem(LEGACY_BOOKING_DRAFT_KEY);
   } catch (_) {}
+}
+
+function applyBookingDraftFields(draft) {
+  if (!draft) return;
+
+  if (draft.data && draft.data >= localTodayIso()) {
+    dataInput.value = draft.data;
+    updateDateDescription();
+  }
+
+  setValue("nome", draft.nome);
+  setValue("telefono", draft.telefono);
+  setValue("documento-numero", draft.documentoNumero);
+  setValue("documento-data-rilascio", draft.documentoDataRilascio);
+  setValue("documento-rilasciato-da", draft.documentoRilasciatoDa);
+  setValue("note", draft.note);
+  setValue("numero-bambini", draft.numeroBambini);
+}
+
+function restoreBookingDraftFieldsImmediately() {
+  const draft = readBookingDraft();
+  if (!draft) return null;
+
+  restoringBookingDraft = true;
+  try {
+    applyBookingDraftFields(draft);
+  } finally {
+    restoringBookingDraft = false;
+  }
+  return draft;
 }
 
 async function restoreBookingDraft() {
@@ -117,10 +162,7 @@ async function restoreBookingDraft() {
 
   restoringBookingDraft = true;
   try {
-    if (draft.data && draft.data >= localTodayIso()) {
-      dataInput.value = draft.data;
-      updateDateDescription();
-    }
+    applyBookingDraftFields(draft);
 
     if (
       draft.campo &&
@@ -139,14 +181,6 @@ async function restoreBookingDraft() {
     );
     if (requestedRadio) requestedRadio.checked = true;
     updateBookingModeUi();
-
-    setValue("nome", draft.nome);
-    setValue("telefono", draft.telefono);
-    setValue("documento-numero", draft.documentoNumero);
-    setValue("documento-data-rilascio", draft.documentoDataRilascio);
-    setValue("documento-rilasciato-da", draft.documentoRilasciatoDa);
-    setValue("note", draft.note);
-    setValue("numero-bambini", draft.numeroBambini);
 
     const municipality = String(draft.documentoRilasciatoDa || "");
     municipalitySelectionConfirmed =
@@ -712,12 +746,21 @@ document.querySelectorAll('input[name="tipo-prenotazione"]').forEach(input =>
   input.addEventListener("change", saveBookingDraft)
 );
 document.querySelectorAll('a[href="./privacy.html"]').forEach(link => {
+  link.addEventListener("pointerdown", saveBookingDraft);
   link.addEventListener("click", saveBookingDraft);
 });
 window.addEventListener("pagehide", saveBookingDraft);
+document.addEventListener("visibilitychange", () => {
+  if (document.visibilityState === "hidden") saveBookingDraft();
+});
 window.addEventListener("pageshow", event => {
+  restoreBookingDraftFieldsImmediately();
   if (event.persisted) restoreBookingDraft();
 });
+
+// Ripristina subito i campi personali, senza aspettare rete, Supabase o Comuni.
+// Il completamento asincrono ripristinerà poi campo, modalità e fascia oraria.
+restoreBookingDraftFieldsImmediately();
 
 (async () => {
   await Promise.all([loadBookingStatus(), loadItalianMunicipalities()]);

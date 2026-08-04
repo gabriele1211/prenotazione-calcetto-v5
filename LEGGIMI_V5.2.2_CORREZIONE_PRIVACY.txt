@@ -1,0 +1,22 @@
+CAMPO EX VELODROMO — VERSIONE 5.2.2
+
+CORREZIONE PAGINA CLIENTE
+
+Quando l'utente apre l'informativa privacy e poi torna alla prenotazione,
+restano compilati numero della Carta d'Identità Elettronica, data di rilascio,
+Comune, nome, telefono e gli altri dati già inseriti.
+
+La correzione ripristina i campi immediatamente, senza attendere il caricamento
+del planning, di Supabase o dell'elenco dei Comuni. La bozza resta soltanto
+nella scheda corrente e viene cancellata dopo la prenotazione o alla chiusura
+della scheda.
+
+INSTALLAZIONE
+
+Caricare su GitHub l'intero contenuto del pacchetto, mantenendo tutte le
+cartelle. Non sostituire soltanto js/cliente.js: sono stati aggiornati anche
+index.html, service-worker.js, la gestione PWA e i riferimenti di versione.
+
+SUPABASE
+
+Non eseguire nuovi script SQL. Il database non è stato modificato.

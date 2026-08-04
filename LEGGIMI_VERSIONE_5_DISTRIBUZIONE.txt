@@ -1,4 +1,4 @@
-CAMPO EX VELODROMO — VERSIONE 5.2.1
+CAMPO EX VELODROMO — VERSIONE 5.2.2
 
 Versione pronta per la distribuzione.
 
@@ -31,3 +31,13 @@ Sotto il campo Data viene mostrata una descrizione leggibile:
 - Oggi (giorno della settimana) data completa;
 - Domani (giorno della settimana) data completa;
 - per gli altri giorni: giorno della settimana e data completa.
+
+CORREZIONE 5.2.2
+- tornando dall'informativa privacy, numero CIE e data di rilascio vengono
+  ripristinati subito insieme agli altri campi già compilati;
+- la bozza viene conservata soltanto nella scheda corrente e rimossa dopo la
+  prenotazione o alla chiusura della scheda;
+- cache, pagina cliente e PWA usano lo stesso identificatore 5.2.2, così il
+  dispositivo non continua a caricare il vecchio cliente.js.
+
+Per questa correzione non è richiesto alcun nuovo script SQL.
