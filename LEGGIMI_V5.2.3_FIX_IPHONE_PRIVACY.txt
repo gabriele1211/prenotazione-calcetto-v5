@@ -1,0 +1,17 @@
+CAMPO EX VELODROMO — VERSIONE 5.2.3
+
+CORREZIONE RITORNO DALL'INFORMATIVA PRIVACY SU IPHONE/PWA
+
+- La bozza del modulo viene salvata sia nella sessione corrente sia in una
+  memoria locale temporanea.
+- Se iPhone ricrea la sessione passando alla pagina privacy, numero della carta
+  d'identità, data di rilascio e gli altri campi vengono recuperati dalla copia
+  temporanea.
+- La bozza scade automaticamente dopo 12 ore.
+- La bozza viene cancellata immediatamente dopo una prenotazione completata.
+- Cache e service worker sono aggiornati alla versione 5.2.3.
+
+CARICAMENTO
+
+Sostituire su GitHub l'intero contenuto del sito con quello di questo pacchetto.
+Non è necessario eseguire script SQL e non viene modificato il database.

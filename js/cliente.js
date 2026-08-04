@@ -23,8 +23,11 @@ let italianMunicipalityNames = [];
 let municipalitiesReady = false;
 let municipalitySelectionConfirmed = false;
 let weatherSelectionToken = 0;
-const BOOKING_DRAFT_KEY = "orione-booking-draft-v522";
-const LEGACY_BOOKING_DRAFT_KEY = "orione-booking-draft-v520";
+const BOOKING_DRAFT_KEY = "orione-booking-draft-v523";
+const LEGACY_BOOKING_DRAFT_KEYS = [
+  "orione-booking-draft-v522",
+  "orione-booking-draft-v520"
+];
 let restoringBookingDraft = false;
 
 
@@ -85,32 +88,36 @@ function bookingDraftPayload() {
 
 function saveBookingDraft() {
   if (restoringBookingDraft) return;
-  try {
-    sessionStorage.setItem(BOOKING_DRAFT_KEY, JSON.stringify(bookingDraftPayload()));
-  } catch (error) {
-    console.warn("Salvataggio temporaneo modulo non riuscito:", error);
-  }
+  const serializedDraft = JSON.stringify(bookingDraftPayload());
+
+  // Su iOS la sessione della PWA può essere ricreata passando a una pagina
+  // interna. Manteniamo quindi anche una copia locale temporanea, eliminata
+  // dopo la prenotazione o alla scadenza della bozza.
+  try { sessionStorage.setItem(BOOKING_DRAFT_KEY, serializedDraft); } catch (_) {}
+  try { localStorage.setItem(BOOKING_DRAFT_KEY, serializedDraft); } catch (_) {}
+}
+
+function readStorage(storage, key) {
+  try { return storage.getItem(key); } catch (_) { return null; }
 }
 
 function readBookingDraft() {
   try {
-    let serializedDraft = sessionStorage.getItem(BOOKING_DRAFT_KEY);
+    let serializedDraft = readStorage(sessionStorage, BOOKING_DRAFT_KEY) ||
+      readStorage(localStorage, BOOKING_DRAFT_KEY);
 
-    // Recupera una bozza creata dalla 5.2.0/5.2.1 e la sposta nella memoria
-    // della sola scheda, così i dati del documento non restano sul dispositivo.
     if (!serializedDraft) {
-      serializedDraft = localStorage.getItem(LEGACY_BOOKING_DRAFT_KEY);
-      if (serializedDraft) {
-        sessionStorage.setItem(BOOKING_DRAFT_KEY, serializedDraft);
-        localStorage.removeItem(LEGACY_BOOKING_DRAFT_KEY);
+      for (const legacyKey of LEGACY_BOOKING_DRAFT_KEYS) {
+        serializedDraft = readStorage(sessionStorage, legacyKey) ||
+          readStorage(localStorage, legacyKey);
+        if (serializedDraft) break;
       }
     }
 
     const draft = JSON.parse(serializedDraft || "null");
     if (!draft?.savedAt) return null;
     if (Date.now() - draft.savedAt > 12 * 60 * 60 * 1000) {
-      sessionStorage.removeItem(BOOKING_DRAFT_KEY);
-      localStorage.removeItem(LEGACY_BOOKING_DRAFT_KEY);
+      clearBookingDraft();
       return null;
     }
     return draft;
@@ -120,10 +127,11 @@ function readBookingDraft() {
 }
 
 function clearBookingDraft() {
-  try {
-    sessionStorage.removeItem(BOOKING_DRAFT_KEY);
-    localStorage.removeItem(LEGACY_BOOKING_DRAFT_KEY);
-  } catch (_) {}
+  const keys = [BOOKING_DRAFT_KEY, ...LEGACY_BOOKING_DRAFT_KEYS];
+  for (const key of keys) {
+    try { sessionStorage.removeItem(key); } catch (_) {}
+    try { localStorage.removeItem(key); } catch (_) {}
+  }
 }
 
 function applyBookingDraftFields(draft) {
