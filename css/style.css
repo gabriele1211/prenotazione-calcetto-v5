@@ -1243,17 +1243,24 @@ input:invalid:not(:placeholder-shown) { border-color: #d98b84; }
 
 /* Versione 5.2.1 - descrizione leggibile della data */
 .date-description {
-  margin-top: 7px;
+  margin-top: 8px;
   min-height: 1.35em;
-  font-size: 0.94rem;
-  font-weight: 700;
+  font-size: 1.08rem;
+  font-weight: 800;
   color: #24513a;
+}
+
+#data {
+  font-size: 1.12rem;
+  font-weight: 700;
 }
 
 @media (max-width: 600px) {
   .date-description {
-    font-size: 0.9rem;
+    font-size: 1.02rem;
   }
+
+  #data { font-size: 1.08rem; }
 }
 .privacy-dialog {
   width: min(720px, calc(100% - 24px));

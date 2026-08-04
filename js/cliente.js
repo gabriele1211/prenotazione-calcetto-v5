@@ -72,7 +72,6 @@ function setValue(id, value) {
 function bookingDraftPayload() {
   return {
     savedAt: Date.now(),
-    data: dataInput.value,
     campo: campoSelect.value,
     tipoPrenotazione: selectedBookingType,
     selectedStart,
@@ -143,11 +142,6 @@ function clearBookingDraft() {
 
 function applyBookingDraftFields(draft) {
   if (!draft) return;
-
-  if (draft.data && draft.data >= localTodayIso()) {
-    dataInput.value = draft.data;
-    updateDateDescription();
-  }
 
   setValue("nome", draft.nome);
   setValue("telefono", draft.telefono);
@@ -706,6 +700,8 @@ async function createBooking() {
   municipalitySelectionConfirmed = false;
   closeMunicipalitySuggestions();
   $("privacy").checked = false;
+  dataInput.value = localTodayIso();
+  updateDateDescription();
   await loadSlots({ preserveMessage: true });
   const confirmedCost = Number(data?.costo_applicato ?? bookingPriceForSlot(confirmedStart, tipoPrenotazione));
   const confirmedCostLabel = confirmedCost > 0 ? euroLabel(confirmedCost) : "Gratuito";

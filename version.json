@@ -1,12 +1,12 @@
 {
-  "latest": "5.2.5",
+  "latest": "5.2.6",
   "minimum": "5.0.0",
   "mandatory": false,
   "title": "Nuovo aggiornamento disponibile",
-  "message": "L’informativa privacy ora si apre senza abbandonare la prenotazione in corso.",
+  "message": "La data torna automaticamente a oggi ed è più grande e leggibile.",
   "notes": [
-    "Informativa privacy aperta in una finestra interna alla pagina cliente",
-    "Il modulo resta aperto e i dati inseriti non vengono più ricaricati",
+    "Alla riapertura dell’app la data proposta è sempre quella odierna",
+    "Data ingrandita e visualizzata in grassetto",
     "Nessuna modifica al database"
   ],
   "url": "https://gabriele1211.github.io/prenotazione-calcetto-v5/",

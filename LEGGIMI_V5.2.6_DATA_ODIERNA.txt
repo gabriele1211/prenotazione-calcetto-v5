@@ -1,0 +1,10 @@
+VERSIONE 5.2.6 - DATA ODIERNA PIÙ LEGGIBILE
+
+- La data della prenotazione non viene più conservata nella bozza temporanea.
+- Alla riapertura dell'app viene quindi proposta la data odierna.
+- Dopo una prenotazione completata, il selettore torna subito a oggi.
+- Il campo data e la descrizione in italiano sono più grandi e in grassetto.
+- Restano incluse tutte le correzioni della versione 5.2.5.
+
+Caricare su GitHub tutto il contenuto del pacchetto.
+Non sono richiesti script SQL.
