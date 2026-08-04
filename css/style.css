@@ -1311,3 +1311,215 @@ input:invalid:not(:placeholder-shown) { border-color: #d98b84; }
 .privacy-dialog-content h3:first-child { margin-top: 0; }
 .privacy-dialog-content p { margin: 0; line-height: 1.55; }
 .privacy-dialog > .primary { width: calc(100% - 40px); margin: 0 20px 20px; }
+
+/* V5.2.7 - prenotazione diretta dall'Area gestore */
+.direct-booking-launcher {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  border: 2px solid #168455;
+  background: linear-gradient(135deg, #effbf5 0%, #ffffff 70%);
+}
+
+.direct-booking-launcher h2 {
+  margin: 5px 0 7px;
+  color: #0f5a37;
+}
+
+.direct-booking-launcher p {
+  max-width: 720px;
+  line-height: 1.45;
+}
+
+.direct-booking-open {
+  min-width: 245px;
+  min-height: 54px;
+  padding-inline: 22px;
+  font-size: 1.05rem;
+  white-space: nowrap;
+}
+
+.direct-booking-dialog {
+  width: min(920px, calc(100% - 24px));
+  max-height: calc(100dvh - 24px);
+  padding: 0;
+  border: 0;
+  border-radius: 22px;
+  color: var(--text);
+  background: #fff;
+  box-shadow: 0 24px 70px rgba(0, 0, 0, .3);
+}
+
+.direct-booking-dialog::backdrop {
+  background: rgba(15, 25, 34, .68);
+}
+
+.direct-booking-dialog-header {
+  position: sticky;
+  top: 0;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 17px 20px;
+  color: #fff;
+  background: #145637;
+}
+
+.direct-booking-dialog-header .eyebrow {
+  color: #bce8d2;
+}
+
+.direct-booking-dialog-header h2 {
+  margin: 4px 0 0;
+  color: inherit;
+}
+
+.direct-booking-close {
+  width: 44px;
+  height: 44px;
+  flex: 0 0 auto;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  font-size: 32px;
+  line-height: 1;
+  color: #145637;
+  background: #fff;
+}
+
+.direct-booking-form {
+  margin: 0;
+}
+
+.direct-booking-dialog-content {
+  max-height: calc(100dvh - 185px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 22px;
+}
+
+.direct-booking-dialog-content > h3 {
+  margin: 25px 0 14px;
+  color: #145637;
+}
+
+.direct-booking-dialog-content > h3:first-of-type {
+  margin-top: 18px;
+}
+
+.direct-booking-intro {
+  margin: 0;
+  padding: 13px 15px;
+  border-left: 5px solid #168455;
+  border-radius: 9px;
+  color: #28483a;
+  background: #effbf5;
+  line-height: 1.45;
+}
+
+.direct-slots-header {
+  align-items: flex-end;
+  margin-top: 20px;
+}
+
+.direct-slots-header h3 {
+  margin: 0 0 4px;
+}
+
+.direct-slots-header p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.direct-booking-slots {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.direct-booking-empty {
+  grid-column: 1 / -1;
+  margin: 0;
+  padding: 16px;
+  border: 1px dashed #b8c5ce;
+  border-radius: 11px;
+  color: var(--muted);
+  background: #f8fafb;
+  text-align: center;
+}
+
+.direct-booking-consent {
+  margin: 20px 0 0;
+  padding: 14px;
+  border: 1px solid #b8d8c7;
+  border-radius: 11px;
+  background: #f1faf5;
+  line-height: 1.45;
+}
+
+.direct-booking-dialog-actions {
+  position: sticky;
+  bottom: 0;
+  z-index: 3;
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  padding: 15px 20px;
+  border-top: 1px solid var(--line);
+  background: #fff;
+  box-shadow: 0 -8px 22px rgba(25, 40, 55, .08);
+}
+
+.direct-booking-dialog-actions .primary {
+  min-width: 250px;
+}
+
+@media (max-width: 720px) {
+  .direct-booking-launcher {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .direct-booking-open {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .direct-booking-dialog {
+    width: 100%;
+    max-width: none;
+    max-height: 100dvh;
+    margin: 0;
+    border-radius: 0;
+  }
+
+  .direct-booking-dialog-content {
+    max-height: calc(100dvh - 190px);
+    padding: 17px;
+  }
+
+  .direct-booking-dialog-header {
+    padding: 14px 16px;
+  }
+
+  .direct-booking-dialog-header h2 {
+    font-size: 1.25rem;
+  }
+
+  .direct-booking-slots {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .direct-booking-dialog-actions {
+    display: grid;
+    grid-template-columns: 1fr;
+    padding: 12px 16px;
+  }
+
+  .direct-booking-dialog-actions .primary {
+    min-width: 0;
+    grid-row: 1;
+  }
+}

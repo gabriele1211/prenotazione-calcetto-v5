@@ -1,0 +1,24 @@
+VERSIONE 5.2.7 - PRENOTAZIONE DIRETTA DAL GESTORE
+
+NOVITÀ
+- Nell'Area gestore compare il nuovo pulsante verde "+ Prenotazione diretta".
+- Il gestore può inserire una richiesta ricevuta per telefono o direttamente al campo.
+- La data proposta è oggi e vengono mostrati soltanto gli orari ancora disponibili.
+- Sono disponibili campo intero e, quando abilitato, mezzo campo.
+- La prenotazione appare immediatamente nel planning pubblico e nell'elenco gestore.
+- Nell'elenco viene aggiunta automaticamente la nota:
+  "Prenotazione inserita direttamente dal gestore".
+
+CONTROLLI MANTENUTI
+- durata di un'ora;
+- nessuna sovrapposizione;
+- massimo due prenotazioni settimanali per carta d'identità;
+- rispetto di sospensioni e periodi di chiusura;
+- prezzi gratuiti o a pagamento già configurati;
+- verifica dei dati principali del cliente e della CIE.
+
+INSTALLAZIONE
+Caricare su GitHub tutto il contenuto di questo pacchetto sostituendo i file
+della versione precedente. Non occorre eseguire alcun nuovo script SQL.
+
+Prima della prova verificare che nel piè di pagina compaia Versione 5.2.7.

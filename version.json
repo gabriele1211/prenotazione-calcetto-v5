@@ -1,12 +1,14 @@
 {
-  "latest": "5.2.6",
+  "latest": "5.2.7",
   "minimum": "5.0.0",
   "mandatory": false,
   "title": "Nuovo aggiornamento disponibile",
-  "message": "La data torna automaticamente a oggi ed è più grande e leggibile.",
+  "message": "L’Area gestore ora permette di inserire una prenotazione diretta per conto del cliente.",
   "notes": [
-    "Alla riapertura dell’app la data proposta è sempre quella odierna",
-    "Data ingrandita e visualizzata in grassetto",
+    "Nuovo pulsante Prenotazione diretta nell’Area gestore",
+    "Visualizzazione dei soli orari ancora disponibili",
+    "Stessi controlli su sovrapposizioni, limite settimanale e prezzi",
+    "Prenotazioni dirette riconoscibili tramite una nota automatica",
     "Nessuna modifica al database"
   ],
   "url": "https://gabriele1211.github.io/prenotazione-calcetto-v5/",
