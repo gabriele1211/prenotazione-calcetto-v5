@@ -23,8 +23,9 @@ let italianMunicipalityNames = [];
 let municipalitiesReady = false;
 let municipalitySelectionConfirmed = false;
 let weatherSelectionToken = 0;
-const BOOKING_DRAFT_KEY = "orione-booking-draft-v523";
+const BOOKING_DRAFT_KEY = "orione-booking-draft-v524";
 const LEGACY_BOOKING_DRAFT_KEYS = [
+  "orione-booking-draft-v523",
   "orione-booking-draft-v522",
   "orione-booking-draft-v520"
 ];
@@ -103,18 +104,23 @@ function readStorage(storage, key) {
 
 function readBookingDraft() {
   try {
-    let serializedDraft = readStorage(sessionStorage, BOOKING_DRAFT_KEY) ||
-      readStorage(localStorage, BOOKING_DRAFT_KEY);
-
-    if (!serializedDraft) {
-      for (const legacyKey of LEGACY_BOOKING_DRAFT_KEYS) {
-        serializedDraft = readStorage(sessionStorage, legacyKey) ||
-          readStorage(localStorage, legacyKey);
-        if (serializedDraft) break;
+    // iOS può ripristinare una sessionStorage più vecchia della copia in
+    // localStorage. Leggiamo tutte le copie disponibili e scegliamo quella
+    // salvata più di recente, invece di privilegiare la sessione.
+    const candidates = [];
+    const keys = [BOOKING_DRAFT_KEY, ...LEGACY_BOOKING_DRAFT_KEYS];
+    for (const key of keys) {
+      for (const storage of [sessionStorage, localStorage]) {
+        const serializedDraft = readStorage(storage, key);
+        if (!serializedDraft) continue;
+        try {
+          const candidate = JSON.parse(serializedDraft);
+          if (candidate?.savedAt) candidates.push(candidate);
+        } catch (_) {}
       }
     }
 
-    const draft = JSON.parse(serializedDraft || "null");
+    const draft = candidates.sort((a, b) => Number(b.savedAt) - Number(a.savedAt))[0] || null;
     if (!draft?.savedAt) return null;
     if (Date.now() - draft.savedAt > 12 * 60 * 60 * 1000) {
       clearBookingDraft();

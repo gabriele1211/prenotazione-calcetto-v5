@@ -1,0 +1,16 @@
+CAMPO EX VELODROMO — VERSIONE 5.2.4
+
+CORREZIONE RITORNO DALL'INFORMATIVA PRIVACY
+
+- Il modulo continua a salvare temporaneamente i dati nel dispositivo.
+- Al ritorno dalla privacy vengono confrontate tutte le copie disponibili.
+- Se iPhone ripristina una sessione vecchia, viene usata la bozza più recente.
+- Numero carta d'identità e data di rilascio non vengono più sostituiti da valori vecchi o vuoti.
+- La bozza resta eliminata dopo la conferma della prenotazione o dopo 12 ore.
+
+INSTALLAZIONE
+
+Caricare su GitHub l'intero contenuto di questo pacchetto.
+Non sono richiesti script SQL o modifiche a Supabase.
+
+Prima della prova verificare che in fondo alla pagina compaia Versione 5.2.4.
