@@ -1,0 +1,16 @@
+VERSIONE 5.2.5 - CORREZIONE DEFINITIVA RITORNO DALLA PRIVACY
+
+L'informativa privacy si apre ora in una finestra interna alla pagina cliente.
+La pagina della prenotazione non viene abbandonata e i dati inseriti nel modulo
+restano quindi presenti senza dover essere salvati e ricaricati dal browser.
+
+La modifica funziona su iPhone, Android e computer.
+
+CARICAMENTO
+Caricare su GitHub tutto il contenuto di questo pacchetto, sostituendo i file
+della versione precedente. Non è necessario eseguire script SQL.
+
+CONTROLLO
+Prima della prova verificare che nel piè di pagina compaia Versione 5.2.5.
+Toccando "informativa privacy" deve aprirsi una finestra sopra il modulo; il
+pulsante "Torna alla prenotazione" la chiude senza cambiare pagina.

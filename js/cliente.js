@@ -23,8 +23,9 @@ let italianMunicipalityNames = [];
 let municipalitiesReady = false;
 let municipalitySelectionConfirmed = false;
 let weatherSelectionToken = 0;
-const BOOKING_DRAFT_KEY = "orione-booking-draft-v524";
+const BOOKING_DRAFT_KEY = "orione-booking-draft-v525";
 const LEGACY_BOOKING_DRAFT_KEYS = [
+  "orione-booking-draft-v524",
   "orione-booking-draft-v523",
   "orione-booking-draft-v522",
   "orione-booking-draft-v520"
@@ -759,9 +760,23 @@ campoSelect.addEventListener("change", saveBookingDraft);
 document.querySelectorAll('input[name="tipo-prenotazione"]').forEach(input =>
   input.addEventListener("change", saveBookingDraft)
 );
-document.querySelectorAll('a[href="./privacy.html"]').forEach(link => {
-  link.addEventListener("pointerdown", saveBookingDraft);
-  link.addEventListener("click", saveBookingDraft);
+const privacyDialog = $("privacy-dialog");
+const openPrivacyLink = $("apri-privacy");
+
+function closePrivacyDialog() {
+  if (privacyDialog?.open) privacyDialog.close();
+}
+
+openPrivacyLink?.addEventListener("click", event => {
+  event.preventDefault();
+  saveBookingDraft();
+  if (privacyDialog?.showModal) privacyDialog.showModal();
+  else window.open("./privacy.html", "_blank", "noopener");
+});
+$("chiudi-privacy")?.addEventListener("click", closePrivacyDialog);
+$("torna-prenotazione")?.addEventListener("click", closePrivacyDialog);
+privacyDialog?.addEventListener("click", event => {
+  if (event.target === privacyDialog) closePrivacyDialog();
 });
 window.addEventListener("pagehide", saveBookingDraft);
 document.addEventListener("visibilitychange", () => {
