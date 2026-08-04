@@ -96,7 +96,7 @@
 
   window.addEventListener("load", async () => {
     try {
-      const registration = await navigator.serviceWorker.register("./service-worker.js?v=5.2.7release1", { scope: "./" });
+      const registration = await navigator.serviceWorker.register("./service-worker.js?v=5.2.8release1", { scope: "./" });
 
       const showUpdate = worker => {
         waitingWorker = worker;

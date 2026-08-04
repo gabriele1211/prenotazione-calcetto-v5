@@ -183,7 +183,7 @@ tr:nth-child(even) td { background:#f8fafc; }
 </div>
 <div class="print-header"><div><h1>Campo Ex Velodromo</h1><p class="meta">Prenotazione campo</p></div><img src="${logoUrl}" alt="GF"></div>
 ${bodyHtml}
-<div class="print-footer"><span>Documento generato il ${new Date().toLocaleString("it-IT")}</span><span>Versione 5.2.7</span></div>
+<div class="print-footer"><span>Documento generato il ${new Date().toLocaleString("it-IT")}</span><span>Versione 5.2.8</span></div>
 <script>
 window.addEventListener('load', () => {
   setTimeout(() => {
@@ -510,6 +510,17 @@ function closeDirectBookingDialog() {
   else {
     dialog.removeAttribute("open");
     resetDirectBookingForm();
+  }
+}
+
+function printPrivacyNotice() {
+  const privacyUrl = new URL("./privacy.html", window.location.href);
+  privacyUrl.searchParams.set("stampa", "privacy");
+  privacyUrl.searchParams.set("origine", "gestore");
+
+  const printWindow = window.open(privacyUrl.href, "_blank");
+  if (!printWindow) {
+    alert("Il browser ha bloccato la finestra di stampa. Consenti i popup per questo sito e riprova.");
   }
 }
 
@@ -923,6 +934,7 @@ $("login").addEventListener("click", async () => {
 });
 $("logout").addEventListener("click", async () => { await db.auth.signOut(); await checkSession(); });
 $("apri-prenotazione-diretta")?.addEventListener("click", openDirectBookingDialog);
+$("stampa-informativa-privacy")?.addEventListener("click", printPrivacyNotice);
 $("chiudi-prenotazione-diretta")?.addEventListener("click", closeDirectBookingDialog);
 $("annulla-prenotazione-diretta")?.addEventListener("click", closeDirectBookingDialog);
 $("prenotazione-diretta-dialog")?.addEventListener("close", resetDirectBookingForm);

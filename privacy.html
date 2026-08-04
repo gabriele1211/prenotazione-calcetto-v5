@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>Informativa privacy - Parco Ex Velodromo</title>
-  <link rel="stylesheet" href="./css/style.css?v=5.2.7release1">
+  <link rel="stylesheet" href="./css/style.css?v=5.2.8release1">
 
   <meta name="theme-color" content="#145637">
   <meta name="mobile-web-app-capable" content="yes">
@@ -33,9 +33,12 @@
     
   </header>
   
-<div class="privacy-back-row">
+<div class="privacy-back-row" id="privacy-toolbar">
   <button id="privacy-back" type="button" class="link-button">
     ← Torna alla prenotazione
+  </button>
+  <button id="privacy-print" type="button" class="primary privacy-print-action" hidden>
+    🖨️ Stampa informativa
   </button>
 </div>
 <main class="page privacy-page">
@@ -67,22 +70,49 @@
     <div class="footer-signature" aria-label="Firma del progetto">
       <img src="./assets/gf-logo.png" alt="Logo GF" class="gf-logo">
       <p class="footer-product">Prenotazione campo</p>
-      <p>Versione <strong data-app-version>5.2.7</strong></p>
+      <p>Versione <strong data-app-version>5.2.8</strong></p>
       <p>© 2026 Gabriele Facchini</p>
     </div>
   </footer>
-  <script src="./js/config.js?v=5.2.7release1"></script>
-  <script src="./js/footer.js?v=5.2.7release1"></script>
-  <script src="./js/pwa.js?v=5.2.7release1"></script>
+  <script src="./js/config.js?v=5.2.8release1"></script>
+  <script src="./js/footer.js?v=5.2.8release1"></script>
+  <script src="./js/pwa.js?v=5.2.8release1"></script>
 <script>
-document.getElementById("privacy-back")?.addEventListener("click", () => {
+const privacyParams = new URLSearchParams(location.search);
+const privacyPrintMode = privacyParams.get("stampa") === "privacy";
+const privacyFromManager = privacyParams.get("origine") === "gestore";
+const privacyBackButton = document.getElementById("privacy-back");
+const privacyPrintButton = document.getElementById("privacy-print");
+
+if (privacyFromManager && privacyBackButton) {
+  privacyBackButton.textContent = "← Torna all’Area gestore";
+}
+
+privacyBackButton?.addEventListener("click", () => {
+  if (privacyFromManager && window.opener && !window.opener.closed) {
+    window.opener.focus();
+    window.close();
+    return;
+  }
   if (document.referrer && new URL(document.referrer).origin === location.origin) {
     history.back();
   } else {
-    location.href = "./index.html";
+    location.href = privacyFromManager ? "./admin.html" : "./index.html";
   }
 });
+
+if (privacyPrintMode) {
+  document.body.classList.add("privacy-print-mode");
+  if (privacyPrintButton) privacyPrintButton.hidden = false;
+  privacyPrintButton?.addEventListener("click", () => window.print());
+  window.addEventListener("load", () => {
+    window.setTimeout(() => {
+      window.focus();
+      window.print();
+    }, 450);
+  });
+}
 </script>
-<script src="./js/update-manager.js?v=5.2.7"></script>
+<script src="./js/update-manager.js?v=5.2.8"></script>
 </body>
 </html>

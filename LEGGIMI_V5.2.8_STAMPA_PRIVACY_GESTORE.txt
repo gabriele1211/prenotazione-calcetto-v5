@@ -1,0 +1,24 @@
+VERSIONE 5.2.8 - STAMPA INFORMATIVA PRIVACY DAL GESTORE
+
+Novità
+- Nell'Area gestore, accanto a “Prenotazione diretta”, è presente il pulsante
+  “Stampa informativa privacy”.
+- Il pulsante apre la stessa informativa mostrata nella pagina cliente e avvia
+  automaticamente la stampa.
+- Dopo avere annullato o concluso la stampa restano disponibili i comandi
+  “Stampa informativa” e “Torna all'Area gestore”.
+- La versione stampata è impaginata in formato A4 e non mostra intestazione,
+  piè di pagina o comandi dell'app.
+
+Compatibilità
+- Funziona su computer, Android e iPhone con le normali funzioni di stampa o
+  salvataggio PDF offerte dal dispositivo.
+- Rimangono incluse la privacy interna della pagina cliente e la Prenotazione
+  diretta introdotta nella versione 5.2.7.
+
+Installazione
+Caricare su GitHub tutto il contenuto del pacchetto, sostituendo i file della
+versione precedente. Non occorre eseguire script SQL e il database non viene
+modificato.
+
+Prima della prova verificare che nel piè di pagina compaia Versione 5.2.8.

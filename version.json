@@ -1,14 +1,14 @@
 {
-  "latest": "5.2.7",
+  "latest": "5.2.8",
   "minimum": "5.0.0",
   "mandatory": false,
   "title": "Nuovo aggiornamento disponibile",
-  "message": "L’Area gestore ora permette di inserire una prenotazione diretta per conto del cliente.",
+  "message": "L’Area gestore ora permette di stampare l’informativa privacy da consegnare al cliente.",
   "notes": [
-    "Nuovo pulsante Prenotazione diretta nell’Area gestore",
-    "Visualizzazione dei soli orari ancora disponibili",
-    "Stessi controlli su sovrapposizioni, limite settimanale e prezzi",
-    "Prenotazioni dirette riconoscibili tramite una nota automatica",
+    "Nuovo pulsante Stampa informativa privacy nell’Area gestore",
+    "Stampa A4 pulita della stessa informativa mostrata nella pagina cliente",
+    "Il comando di stampa si apre automaticamente e resta disponibile per una nuova stampa",
+    "Rimane inclusa la Prenotazione diretta della versione 5.2.7",
     "Nessuna modifica al database"
   ],
   "url": "https://gabriele1211.github.io/prenotazione-calcetto-v5/",

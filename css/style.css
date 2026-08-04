@@ -1340,6 +1340,17 @@ input:invalid:not(:placeholder-shown) { border-color: #d98b84; }
   white-space: nowrap;
 }
 
+.direct-booking-launcher-actions {
+  display: grid;
+  gap: 10px;
+  min-width: 245px;
+}
+
+.privacy-print-button {
+  min-height: 48px;
+  white-space: nowrap;
+}
+
 .direct-booking-dialog {
   width: min(920px, calc(100% - 24px));
   max-height: calc(100dvh - 24px);
@@ -1487,6 +1498,11 @@ input:invalid:not(:placeholder-shown) { border-color: #d98b84; }
     min-width: 0;
   }
 
+  .direct-booking-launcher-actions {
+    width: 100%;
+    min-width: 0;
+  }
+
   .direct-booking-dialog {
     width: 100%;
     max-width: none;
@@ -1521,5 +1537,73 @@ input:invalid:not(:placeholder-shown) { border-color: #d98b84; }
   .direct-booking-dialog-actions .primary {
     min-width: 0;
     grid-row: 1;
+  }
+}
+
+/* V5.2.8 - stampa informativa privacy dall'Area gestore */
+.privacy-back-row {
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.privacy-print-action[hidden] {
+  display: none !important;
+}
+
+@media print {
+  .privacy-print-mode {
+    background: #fff;
+  }
+
+  .privacy-print-mode .pwa-update-box,
+  .privacy-print-mode .ios-install-help,
+  .privacy-print-mode .site-header,
+  .privacy-print-mode .privacy-back-row,
+  .privacy-print-mode .site-footer {
+    display: none !important;
+  }
+
+  .privacy-print-mode .privacy-page {
+    display: block;
+    max-width: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .privacy-print-mode .privacy-content {
+    border: 0;
+    border-radius: 0;
+    padding: 0;
+    box-shadow: none;
+  }
+
+  .privacy-print-mode .privacy-content::before {
+    display: block;
+    margin-bottom: 16px;
+    padding-bottom: 10px;
+    border-bottom: 3px solid #145637;
+    color: #145637;
+    font-size: 20pt;
+    font-weight: 800;
+    content: "Informativa privacy – Campo Sportivo Parco Ex Velodromo (BO)";
+  }
+
+  .privacy-print-mode .privacy-content h2 {
+    margin: 16px 0 6px;
+    color: #145637;
+    font-size: 13pt;
+    break-after: avoid;
+  }
+
+  .privacy-print-mode .privacy-content p {
+    margin: 0;
+    color: #17212b;
+    font-size: 10.5pt;
+    line-height: 1.45;
+  }
+
+  .privacy-print-mode .privacy-content a {
+    color: inherit;
+    text-decoration: none;
   }
 }
