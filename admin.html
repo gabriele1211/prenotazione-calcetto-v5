@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
   <title>Area gestore - Parco Ex Velodromo</title>
-  <link rel="stylesheet" href="./css/style.css?v=5.2.10release1">
+  <link rel="stylesheet" href="./css/style.css?v=5.3.0release1">
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
   <meta name="theme-color" content="#145637">
@@ -30,7 +30,8 @@
   <p>Gestione prenotazioni e configurazione</p>
   <div class="header-actions-row">
     <button id="install-app" class="link-button install-app-button" type="button" hidden>📲 Installa app</button>
-    <a class="link-button" href="./index.html">Pagina pubblica</a>
+    <a class="link-button assistance-button" href="https://wa.me/?text=Ciao%2C%20ho%20bisogno%20di%20assistenza%20per%20l%27app%20Parco%20Ex%20Velodromo.%0AArea%3A%20Gestione%20campo%0AVersione%3A%205.3.0%0AMotivo%3A%20chiarimento%20%2F%20modifica%20%2F%20malfunzionamento%0ADescrizione%3A%20" target="_blank" rel="noopener" aria-label="Apri WhatsApp con una richiesta di assistenza già preparata">🛟 Richiedi assistenza</a>
+    <a class="link-button" href="./index.html">Pagina campo</a>
   </div>
 </header>
 <main class="page admin-page">
@@ -41,12 +42,24 @@
   </section>
 
   <div id="dashboard" class="hidden">
-    <section class="panel closure-admin">
+    
+
+    <section id="gestione-impostazioni" class="panel closure-admin">
       <div class="slots-header"><div><h2>Stato prenotazioni</h2><p>Puoi sospendere il servizio per un periodo di chiusura.</p></div><button id="logout" class="secondary" type="button">Esci</button></div>
       <label class="check-row"><input id="prenotazioni-attive" type="checkbox"><span>Prenotazioni attive</span></label>
       <div class="grid two"><label>Chiusura dal<input id="chiusura-dal" type="date"></label><label>Chiusura al<input id="chiusura-al" type="date"></label></div>
       <label>Messaggio di chiusura<textarea id="messaggio-chiusura" rows="2" maxlength="300"></textarea></label>
 
+      <div class="admin-settings-divider"></div>
+      <h3>Orario invernale</h3>
+      <label class="check-row"><input id="orario-invernale-attivo" type="checkbox"><span>Attiva orario invernale (chiusura campo alle 18:00)</span></label>
+      <p class="field-help">Le fasce 18:00–22:00 rimangono visibili come CHIUSO. Le prenotazioni già registrate restano valide.</p>
+      <div class="admin-settings-divider"></div>
+      <h3>Controllo documenti</h3>
+      <label class="check-row"><input id="controllo-documenti-attivo" type="checkbox"><span>Attiva controllo documenti</span></label>
+      <p class="field-help">Blocca numeri non conformi, numeri di esempio e documenti associati a nominativi differenti. Non certifica l’identità.</p>
+      <button type="button" id="verifica-anomalie">Verifica anomalie documenti</button>
+      <div id="anomalie-documenti" role="status" aria-live="polite"></div>
       <div class="admin-settings-divider"></div>
       <h3>Prenotazione a mezzo campo</h3>
       <label class="check-row">
@@ -103,8 +116,8 @@
         </label>
         <label>Ordine
           <select id="filtro-ordine">
-            <option value="recenti">Più recenti prima</option>
-            <option value="vicine">Più vecchie prima</option>
+            <option value="vicine">Imminenti prima</option>
+            <option value="recenti">Data decrescente</option>
           </select>
         </label>
       </div>
@@ -198,7 +211,7 @@
         </div>
         <div class="grid three">
           <label>Numero carta d’identità
-            <input id="diretta-documento-numero" type="text" maxlength="9" autocapitalize="characters" autocomplete="off" placeholder="Numero della tua CIE" required>
+            <input id="diretta-documento-numero" type="text" maxlength="9" autocapitalize="characters" autocomplete="off" placeholder="Numero della carta d’identità" required>
           </label>
           <label>Data di rilascio
             <input id="diretta-documento-data-rilascio" type="date" required>
@@ -229,10 +242,10 @@
   <footer class="site-footer admin-site-footer">
     <div class="footer-inline" aria-label="Firma del progetto">
       <img src="./assets/gf-logo.png" alt="Logo GF" class="gf-logo-inline">
-      <span><strong>Prenotazione campo</strong> · Versione <strong data-app-version>5.2.10</strong> · © 2026 Gabriele Facchini</span>
+      <span><strong>Parco Ex Velodromo</strong> · Versione <strong data-app-version>5.3.0</strong> · © 2026 Gabriele Facchini</span>
     </div>
   </footer>
-<script src="./js/config.js?v=5.2.10release1"></script><script src="./js/supabase-client.js?v=5.2.10release1"></script><script src="./js/weather.js?v=5.2.10release1"></script><script src="./js/admin.js?v=5.2.10release1"></script><script src="./js/footer.js?v=5.2.10release1"></script>
-  <script src="./js/pwa.js?v=5.2.10release1"></script>
-<script src="./js/update-manager.js?v=5.2.10"></script>
+<script src="./js/config.js?v=5.3.0release1"></script><script src="./js/supabase-client.js?v=5.3.0release1"></script><script src="./js/weather.js?v=5.3.0release1"></script><script src="./js/admin.js?v=5.3.0release1"></script><script src="./js/footer.js?v=5.3.0release1"></script>
+  <script src="./js/pwa.js?v=5.3.0release1"></script>
+<script src="./js/update-manager.js?v=5.3.0"></script>
 </body></html>
