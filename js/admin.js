@@ -183,7 +183,7 @@ tr:nth-child(even) td { background:#f8fafc; }
 </div>
 <div class="print-header"><div><h1>Campo Ex Velodromo</h1><p class="meta">Prenotazione campo</p></div><img src="${logoUrl}" alt="GF"></div>
 ${bodyHtml}
-<div class="print-footer"><span>Documento generato il ${new Date().toLocaleString("it-IT")}</span><span>Versione 5.2.10</span></div>
+<div class="print-footer"><span>Documento generato il ${new Date().toLocaleString("it-IT")}</span><span>Versione 5.3.0</span></div>
 <script>
 window.addEventListener('load', () => {
   setTimeout(() => {
@@ -584,7 +584,7 @@ async function createDirectBooking(event) {
   if (error) {
     const message = String(error.message || "");
     if (message.includes("ORARIO_INVERNALE_CHIUSO")) return showDirectMessage("Orario invernale: il campo chiude alle 18:00.", "error");
-    if (message.includes("DOCUMENTO_NON_CONVALIDATO")) return showDirectMessage("Documento non convalidato. Verifica i dati.", "error");
+    if (message.includes("DOCUMENTO_NON_CONVALIDATO")) return showDirectMessage("Non è stato possibile convalidare il documento. Verifica i dati o contatta il gestore.", "error");
     if (message.includes("LIMITE_SETTIMANALE")) return showDirectMessage("Questo documento ha già raggiunto il limite di due prenotazioni nella settimana.", "error");
     if (message.includes("ORARIO_OCCUPATO") || message.includes("MEZZI_CAMPI_COMPLETI") || error.code === "23505") {
       await loadDirectSlots();
@@ -624,6 +624,8 @@ function setSettingsControlsEnabled(enabled) {
     "chiusura-al",
     "messaggio-chiusura",
     "mezzo-campo-attivo",
+    "orario-invernale-attivo",
+    "controllo-documenti-attivo",
     "max-bambini-mezzo-campo",
     "prezzo-campo-intero",
     "prezzo-mezzo-campo",
@@ -673,6 +675,8 @@ async function loadSettings() {
     $("chiusura-al").value = data.chiusura_al ?? "";
     $("messaggio-chiusura").value = data.messaggio_chiusura ?? "";
     $("mezzo-campo-attivo").checked = data.mezzo_campo_attivo === true;
+    $("orario-invernale-attivo").checked = data.orario_invernale_attivo === true;
+    $("controllo-documenti-attivo").checked = data.controllo_documenti_attivo === true;
     $("max-bambini-mezzo-campo").value =
       data.max_bambini_mezzo_campo ?? 6;
     managerFullFieldPrice = Number(data.prezzo_campo_intero ?? 0);
@@ -716,6 +720,8 @@ async function saveSettings() {
     chiusura_al: al,
     messaggio_chiusura: $("messaggio-chiusura").value.trim() || null,
     mezzo_campo_attivo: $("mezzo-campo-attivo").checked,
+    orario_invernale_attivo: $("orario-invernale-attivo").checked,
+    controllo_documenti_attivo: $("controllo-documenti-attivo").checked,
     max_bambini_mezzo_campo: Math.max(1, Number($("max-bambini-mezzo-campo").value || 6)),
     prezzo_campo_intero: Math.max(0, Number($("prezzo-campo-intero").value || 0)),
     prezzo_mezzo_campo: Math.max(0, Number($("prezzo-mezzo-campo").value || 0)),
@@ -738,9 +744,14 @@ function filteredAndSortedBookings() {
     const haystack = [item.nome_cliente, item.telefono, item.documento_numero, item.documento_rilasciato_da, item.note, item.campi?.nome, item.settore, item.numero_bambini, item.data, cleanTime(item.ora_inizio)].map(normalize).join(" ");
     return haystack.includes(term);
   });
+  const now = new Date();
   filtered.sort((a, b) => {
     const aKey = `${a.data}T${cleanTime(a.ora_inizio)}`;
     const bKey = `${b.data}T${cleanTime(b.ora_inizio)}`;
+    const aConcluded = temporalState(a, now).concluded;
+    const bConcluded = temporalState(b, now).concluded;
+    if (aConcluded !== bConcluded) return aConcluded ? 1 : -1;
+    if (aConcluded) return bKey.localeCompare(aKey);
     return order === "vicine" ? aKey.localeCompare(bKey) : bKey.localeCompare(aKey);
   });
   return filtered;
@@ -853,7 +864,7 @@ function renderBookings() {
     deleteButton.dataset.id = item.id;
     deleteButton.dataset.customer = item.nome_cliente || "cliente";
     deleteButton.dataset.booking = `${localDate(item.data)} ${cleanTime(item.ora_inizio)}`;
-    deleteButton.textContent = "Elimina";
+    deleteButton.textContent = "Cancella dati";
 
     if (!timeState.concluded) {
       actionBox.appendChild(statusButton);
@@ -888,7 +899,7 @@ function renderBookings() {
     const { data, error } = await db.rpc("elimina_prenotazione_gestore", { p_prenotazione_id: button.dataset.id });
     if (error) {
       button.disabled = false;
-      button.textContent = "Elimina";
+      button.textContent = "Cancella dati";
       return alert("Eliminazione non riuscita: " + error.message);
     }
     if (!data) alert("La prenotazione era già stata eliminata o non è stata trovata.");
@@ -915,7 +926,7 @@ function resetFilters() {
   $("filtro-testo").value = "";
   $("filtro-stato").value = "";
   $("filtro-campo").value = "";
-  $("filtro-ordine").value = "recenti";
+  $("filtro-ordine").value = "vicine";
   $("filtro-da").value = "";
   $("filtro-a").value = "";
   loadBookings();
@@ -975,6 +986,7 @@ $("data-planning-pdf")?.addEventListener("change", () => showPlanningWeather());
 
 $("filtro-da").value = "";
 $("filtro-a").value = "";
+$("filtro-ordine").value = "vicine";
 $("data-planning-pdf").value = localTodayIso();
 checkSession();
 
@@ -1231,3 +1243,31 @@ const archivePrintButton = $("stampa-archivio-completo");
 if (archivePrintButton) {
   archivePrintButton.addEventListener("click", stampaArchivioCompleto);
 }
+
+// V5.3.0: confronto di tutte le prenotazioni conservate, indipendente dai filtri.
+$("verifica-anomalie").addEventListener("click", async () => {
+ const box = $("anomalie-documenti"), button = $("verifica-anomalie");
+ button.disabled = true; box.textContent = "Verifica in corso…";
+ try {
+  const rows = [];
+  for(let offset=0;;offset+=500){
+   const {data,error}=await db.from("prenotazioni").select("id,nome_cliente,documento_numero,documento_data_rilascio,telefono").order("id").range(offset,offset+499);
+   if(error) throw error; rows.push(...data); if(data.length<500) break;
+  }
+  const name=x=>String(x||"").trim().toLowerCase().replace(/\s+/g," ");
+  const doc=x=>String(x||"").toUpperCase().replace(/[^A-Z0-9]/g,"");
+  const phone=x=>String(x||"").replace(/[^0-9]/g,"");
+  const groups=(key,value,label)=>{
+   const m=new Map(); for(const r of rows){const k=key(r),v=value(r);if(!k||!v)continue;if(!m.has(k))m.set(k,new Set());m.get(k).add(v);}
+   for(const [k,v] of m)if(v.size>1)add(label+": "+k+" — "+[...v].join(" / "));
+  };
+  box.replaceChildren(); let count=0;
+  function add(t){count++;const p=document.createElement("p");p.textContent=t;box.append(p);}
+  groups(r=>doc(r.documento_numero),r=>name(r.nome_cliente),"Documento condiviso");
+  groups(r=>doc(r.documento_numero),r=>r.documento_data_rilascio,"Date di rilascio differenti");
+  groups(r=>name(r.nome_cliente),r=>doc(r.documento_numero),"Documenti differenti");
+  groups(r=>phone(r.telefono),r=>name(r.nome_cliente),"Telefono condiviso");
+  for(const r of rows)if(doc(r.documento_numero)==="CA12345AA"||! /^[A-Z]{2}[0-9]{5}[A-Z]{2}$/.test(doc(r.documento_numero)))add("Numero da verificare: "+r.nome_cliente+" — "+doc(r.documento_numero));
+  const h=document.createElement("p");h.textContent=`${count} segnalazioni su ${rows.length} prenotazioni. Non costituiscono prova di falsificazione.`;box.prepend(h);
+ } catch(e){box.textContent="Verifica non riuscita. Riprova.";} finally {button.disabled=false;}
+});

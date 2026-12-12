@@ -1,12 +1,12 @@
 {
-  "latest": "5.2.10",
+  "latest": "5.3.0",
   "minimum": "5.0.0",
   "mandatory": true,
-  "title": "Aggiornamento V5.2.10",
-  "message": "Indicazione esplicita CHIUSO · Orario invernale nelle fasce serali.",
+  "title": "Aggiornamento V5.3.0",
+  "message": "Allineamento funzioni comuni Calcetto",
   "notes": [
-    "Dicitura orario invernale uniformata alla V6.5.0",
-    "Controlli e QR code invariati"
+    "Layout e controlli comuni",
+    "Identità PWA invariata"
   ],
   "url": "https://gabriele1211.github.io/prenotazione-calcetto-v5/",
   "remind_after_hours": 24

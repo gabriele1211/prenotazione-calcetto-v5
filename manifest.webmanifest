@@ -3,7 +3,7 @@
   "short_name": "Ex Velodromo",
   "description": "Prenotazione campo Ex Velodromo.",
   "id": "./index.html",
-  "start_url": "./index.html?source=pwa&v=5.2.10release1",
+  "start_url": "./index.html?source=pwa&v=5.3.0release1",
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait-primary",
