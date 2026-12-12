@@ -1,0 +1,2 @@
+Dicitura CHIUSO · Orario invernale uniformata alla V6.5.0.
+Cache e versione aggiornate. Nessuna modifica SQL necessaria.

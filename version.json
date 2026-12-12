@@ -1,13 +1,12 @@
 {
-  "latest": "5.2.9",
+  "latest": "5.2.10",
   "minimum": "5.0.0",
   "mandatory": true,
-  "title": "Aggiornamento V5.2.9",
-  "message": "Orario invernale sincronizzato con il gestore e gestione del controllo documenti.",
+  "title": "Aggiornamento V5.2.10",
+  "message": "Indicazione esplicita CHIUSO · Orario invernale nelle fasce serali.",
   "notes": [
-    "Fasce serali CHIUSO quando il gestore attiva l’orario invernale",
-    "Messaggi di controllo documenti",
-    "Solo calcetto, stesso QR code"
+    "Dicitura orario invernale uniformata alla V6.5.0",
+    "Controlli e QR code invariati"
   ],
   "url": "https://gabriele1211.github.io/prenotazione-calcetto-v5/",
   "remind_after_hours": 24

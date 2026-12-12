@@ -621,7 +621,7 @@ async function loadSlots(options = {}) {
       }
     } else if (winterHoursEnabled && min + duration > 18 * 60) {
       button.classList.add("past"); button.disabled = true;
-      const status = document.createElement("span"); status.className = "slot-status"; status.textContent = "CHIUSO"; button.appendChild(status);
+      const status = document.createElement("span"); status.className = "slot-status"; status.textContent = "CHIUSO · Orario invernale"; button.appendChild(status);
       if (slotBookings.length) {
         const customer = document.createElement("span"); customer.className = "slot-customer"; customer.textContent = slotBookings.map(b => b.nome_pubblico).filter(Boolean).join(" · "); button.appendChild(customer);
       }
