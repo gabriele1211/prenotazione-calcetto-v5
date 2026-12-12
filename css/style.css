@@ -143,10 +143,99 @@ button:disabled { opacity: .55; cursor: not-allowed; }
   background: white;
   color: var(--text);
 }
+.link-button.assistance-button {
+  border-color: #178c4e;
+  color: #fff;
+  background: #178c4e;
+}
+.link-button.assistance-button:hover,
+.link-button.assistance-button:focus-visible { background: #11733e; }
 .danger-outline {
   border: 1px solid var(--danger);
   color: var(--danger);
   background: white;
+}
+
+/* Versione 6.3.5 - notifiche push riservate al gestore */
+.push-notification-panel {
+  border: 2px solid #8bb8df;
+  background: linear-gradient(135deg, #eef7ff, #fff);
+  box-shadow: 0 10px 28px rgba(35, 103, 157, .12);
+}
+
+.push-notification-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.push-notification-heading h2 { margin: 5px 0 5px; color: #15578a; }
+.push-notification-heading p { margin: 0; }
+
+.push-notification-badge {
+  padding: 9px 13px;
+  flex: 0 0 auto;
+  border-radius: 999px;
+  color: #425463;
+  background: #e4e9ed;
+  font-size: .86rem;
+  font-weight: 900;
+  white-space: nowrap;
+}
+
+.push-notification-badge.active { color: #075d35; background: #d7f3e4; }
+
+.push-notification-actions {
+  margin-top: 18px;
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+#push-notification-enable.push-enabled,
+#push-notification-enable.push-enabled:hover,
+#push-notification-enable.push-enabled:disabled {
+  border-color: #b8c0c7;
+  background: #d9dee3;
+  color: #505b64;
+  cursor: default;
+  opacity: 1;
+}
+
+.push-notification-status {
+  margin: 14px 0 0 !important;
+  padding: 11px 13px;
+  border-radius: 10px;
+  color: #425463 !important;
+  background: rgba(255, 255, 255, .8);
+  font-weight: 800;
+}
+
+.push-notification-status.success { color: #075d35 !important; background: #dff5e9; }
+.push-notification-status.warning { color: #7a4a00 !important; background: #fff2cf; }
+.push-notification-status.error { color: #8d1d16 !important; background: #ffe7e5; }
+
+.push-notification-privacy {
+  margin-top: 10px;
+  display: block;
+  color: #5f6d78;
+  line-height: 1.45;
+}
+
+@media (max-width: 700px) {
+  .push-notification-heading {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .push-notification-actions {
+    display: grid;
+    grid-template-columns: 1fr;
+  }
+
+  .push-notification-actions button { width: 100%; }
 }
 .full { width: 100%; }
 
@@ -1178,6 +1267,91 @@ input:invalid:not(:placeholder-shown) { border-color: #d98b84; }
   white-space: nowrap;
 }
 
+/* Versione 6.3.2 - punto esatto e indicazioni per i clienti */
+.location-card {
+  width: 100%;
+  margin-top: 24px;
+  padding: 20px 22px;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  gap: 16px;
+  align-items: center;
+  border: 2px solid #9bc6e9;
+  border-radius: 18px;
+  background: linear-gradient(135deg, #eef8ff, #ffffff);
+  box-shadow: 0 10px 26px rgba(26, 91, 145, .1);
+}
+
+.location-card-icon {
+  font-size: 2.35rem;
+  line-height: 1;
+}
+
+.location-card-content h2,
+.location-card-content p {
+  margin: 0;
+}
+
+.location-card-content h2 {
+  color: #164f7d;
+  font-size: 1.22rem;
+}
+
+.location-card-content p {
+  margin-top: 5px;
+  color: #263c4c;
+  line-height: 1.4;
+}
+
+.location-card-content small {
+  display: block;
+  margin-top: 4px;
+  color: #587080;
+  line-height: 1.35;
+}
+
+.directions-button,
+.directions-nav-button {
+  border: 1px solid #1769aa !important;
+  color: #fff !important;
+  background: #1769aa !important;
+  font-weight: 800;
+  text-decoration: none;
+}
+
+.directions-button {
+  min-height: 48px;
+  padding: 12px 18px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 12px;
+  white-space: nowrap;
+}
+
+.directions-button:hover,
+.directions-button:focus-visible,
+.directions-nav-button:hover,
+.directions-nav-button:focus-visible {
+  background: #105585 !important;
+}
+
+@media (max-width: 700px) {
+  .location-card {
+    grid-template-columns: auto minmax(0, 1fr);
+    padding: 18px;
+  }
+
+  .directions-button {
+    width: 100%;
+    grid-column: 1 / -1;
+  }
+
+  .manager-access-row .directions-nav-button {
+    flex: 1 1 145px;
+  }
+}
+
 .public-header .header-actions-row {
   position: static !important;
 }
@@ -1213,6 +1387,8 @@ input:invalid:not(:placeholder-shown) { border-color: #d98b84; }
   width: min(100% - 32px, 1120px);
   margin: 10px auto 14px;
   display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
   justify-content: flex-end;
   align-items: center;
   clear: both;
@@ -1248,6 +1424,10 @@ input:invalid:not(:placeholder-shown) { border-color: #d98b84; }
   font-size: 1.08rem;
   font-weight: 800;
   color: #24513a;
+}
+
+.date-description.date-unavailable {
+  color: var(--danger);
 }
 
 #data {
@@ -1585,7 +1765,7 @@ input:invalid:not(:placeholder-shown) { border-color: #d98b84; }
     color: #145637;
     font-size: 20pt;
     font-weight: 800;
-    content: "Informativa privacy – Campo Sportivo Parco Ex Velodromo (BO)";
+    content: "Informativa privacy – Parco Ex Velodromo (BO)";
   }
 
   .privacy-print-mode .privacy-content h2 {
