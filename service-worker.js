@@ -1,4 +1,4 @@
-const CACHE_NAME = "campo-ex-velodromo-v5.2.8-release1";
+const CACHE_NAME = "campo-ex-velodromo-v5.2.9-release1";
 const APP_SHELL = [
   "./",
   "./index.html",
@@ -6,15 +6,15 @@ const APP_SHELL = [
   "./privacy.html",
   "./offline.html",
   "./manifest.webmanifest",
-  "./css/style.css?v=5.2.8release1",
-  "./js/config.js?v=5.2.8release1",
-  "./js/weather.js?v=5.2.8release1",
-  "./js/supabase-client.js?v=5.2.8release1",
-  "./js/cliente.js?v=5.2.8release1",
-  "./js/admin.js?v=5.2.8release1",
-  "./js/footer.js?v=5.2.8release1",
-  "./js/pwa.js?v=5.2.8release1",
-  "./js/update-manager.js?v=5.2.8",
+  "./css/style.css?v=5.2.9release1",
+  "./js/config.js?v=5.2.9release1",
+  "./js/weather.js?v=5.2.9release1",
+  "./js/supabase-client.js?v=5.2.9release1",
+  "./js/cliente.js?v=5.2.9release1",
+  "./js/admin.js?v=5.2.9release1",
+  "./js/footer.js?v=5.2.9release1",
+  "./js/pwa.js?v=5.2.9release1",
+  "./js/update-manager.js?v=5.2.9",
   "./version.json",
   "./assets/gf-logo.png",
   "./assets/icon-192.png",
@@ -35,7 +35,7 @@ self.addEventListener("activate", event => {
     caches.keys().then(keys =>
       Promise.all(
         keys
-          .filter(key => key !== CACHE_NAME)
+          .filter(key => key.startsWith("campo-ex-velodromo-v5.") && key !== CACHE_NAME)
           .map(key => caches.delete(key))
       )
     )
@@ -83,6 +83,7 @@ self.addEventListener("fetch", event => {
 
   if (sameOrigin) {
     const appCode =
+      url.pathname.endsWith("/version.json") ||
       url.pathname.endsWith(".js") ||
       url.pathname.endsWith(".css") ||
       url.pathname.endsWith(".webmanifest");

@@ -1,15 +1,13 @@
 {
-  "latest": "5.2.8",
+  "latest": "5.2.9",
   "minimum": "5.0.0",
-  "mandatory": false,
-  "title": "Nuovo aggiornamento disponibile",
-  "message": "L’Area gestore ora permette di stampare l’informativa privacy da consegnare al cliente.",
+  "mandatory": true,
+  "title": "Aggiornamento V5.2.9",
+  "message": "Orario invernale sincronizzato con il gestore e gestione del controllo documenti.",
   "notes": [
-    "Nuovo pulsante Stampa informativa privacy nell’Area gestore",
-    "Stampa A4 pulita della stessa informativa mostrata nella pagina cliente",
-    "Il comando di stampa si apre automaticamente e resta disponibile per una nuova stampa",
-    "Rimane inclusa la Prenotazione diretta della versione 5.2.7",
-    "Nessuna modifica al database"
+    "Fasce serali CHIUSO quando il gestore attiva l’orario invernale",
+    "Messaggi di controllo documenti",
+    "Solo calcetto, stesso QR code"
   ],
   "url": "https://gabriele1211.github.io/prenotazione-calcetto-v5/",
   "remind_after_hours": 24

@@ -183,7 +183,7 @@ tr:nth-child(even) td { background:#f8fafc; }
 </div>
 <div class="print-header"><div><h1>Campo Ex Velodromo</h1><p class="meta">Prenotazione campo</p></div><img src="${logoUrl}" alt="GF"></div>
 ${bodyHtml}
-<div class="print-footer"><span>Documento generato il ${new Date().toLocaleString("it-IT")}</span><span>Versione 5.2.8</span></div>
+<div class="print-footer"><span>Documento generato il ${new Date().toLocaleString("it-IT")}</span><span>Versione 5.2.9</span></div>
 <script>
 window.addEventListener('load', () => {
   setTimeout(() => {
@@ -551,7 +551,7 @@ async function createDirectBooking(event) {
   if (type === "MEZZO" && (!Number.isInteger(children) || children < 1 || children > maxChildren)) return showDirectMessage(`Indica un numero di bambini compreso tra 1 e ${maxChildren}.`, "warning");
   if (!customerName || !phone || !documentNumber || !documentDate || !documentMunicipality) return showDirectMessage("Compila tutti i dati obbligatori del cliente e del documento.", "warning");
   if (!/^3\d{2} \d{3} \d{4}$/.test(phone)) return showDirectMessage("Inserisci un cellulare italiano valido, ad esempio 328 673 9425.", "error");
-  if (!validateIdentityCardNumber(documentNumber)) return showDirectMessage("Il numero CIE non è valido. Usa il formato CA12345AA.", "error");
+  if (!validateIdentityCardNumber(documentNumber)) return showDirectMessage("Il numero CIE non è valido. Inserisci due lettere, cinque cifre e due lettere.", "error");
   if (documentDate > localTodayIso()) return showDirectMessage("La data di rilascio del documento non può essere futura.", "error");
   if (documentMunicipality.length < 2) return showDirectMessage("Inserisci il Comune che ha rilasciato il documento.", "error");
   if (!$("diretta-privacy-confermata").checked) return showDirectMessage("Conferma di avere informato il cliente sul trattamento dei dati.", "warning");
@@ -583,6 +583,8 @@ async function createDirectBooking(event) {
   button.textContent = "Conferma prenotazione diretta";
   if (error) {
     const message = String(error.message || "");
+    if (message.includes("ORARIO_INVERNALE_CHIUSO")) return showDirectMessage("Orario invernale: il campo chiude alle 18:00.", "error");
+    if (message.includes("DOCUMENTO_NON_CONVALIDATO")) return showDirectMessage("Documento non convalidato. Verifica i dati.", "error");
     if (message.includes("LIMITE_SETTIMANALE")) return showDirectMessage("Questo documento ha già raggiunto il limite di due prenotazioni nella settimana.", "error");
     if (message.includes("ORARIO_OCCUPATO") || message.includes("MEZZI_CAMPI_COMPLETI") || error.code === "23505") {
       await loadDirectSlots();

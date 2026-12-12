@@ -10,6 +10,7 @@ let selectedStart = null;
 let selectedEnd = null;
 let fields = [];
 let bookingsEnabled = true;
+let winterHoursEnabled = false;
 let closureStart = null;
 let closureEnd = null;
 let closureMessage = "";
@@ -519,10 +520,11 @@ function slotAvailability(bookings, requestedType) {
 
 async function loadBookingStatus() {
   const { data, error } = await db.from("impostazioni_prenotazioni")
-    .select("prenotazioni_attive,chiusura_dal,chiusura_al,messaggio_chiusura,mezzo_campo_attivo,max_bambini_mezzo_campo,prezzo_campo_intero,prezzo_mezzo_campo")
+    .select("prenotazioni_attive,chiusura_dal,chiusura_al,messaggio_chiusura,mezzo_campo_attivo,max_bambini_mezzo_campo,prezzo_campo_intero,prezzo_mezzo_campo,orario_invernale_attivo")
     .eq("id", 1).maybeSingle();
   if (error || !data) return;
 
+  winterHoursEnabled = Boolean(data.orario_invernale_attivo);
   bookingsEnabled = Boolean(data.prenotazioni_attive);
   closureStart = data.chiusura_dal || null;
   closureEnd = data.chiusura_al || null;
@@ -559,6 +561,8 @@ async function loadSlots(options = {}) {
   const fieldId = campoSelect.value;
   if (!bookingDate || !fieldId) return;
 
+  await loadBookingStatus();
+  if (bookingDate !== dataInput.value || fieldId !== campoSelect.value) return;
   const dateUnavailable = updateClosureNotice(bookingDate);
   if (dateUnavailable) {
     const start = APP_CONFIG.OPENING_HOUR * 60;
@@ -615,6 +619,12 @@ async function loadSlots(options = {}) {
         const customer = document.createElement("span"); customer.className = "slot-customer"; customer.textContent = availability.customer;
         button.appendChild(customer);
       }
+    } else if (winterHoursEnabled && min + duration > 18 * 60) {
+      button.classList.add("past"); button.disabled = true;
+      const status = document.createElement("span"); status.className = "slot-status"; status.textContent = "CHIUSO"; button.appendChild(status);
+      if (slotBookings.length) {
+        const customer = document.createElement("span"); customer.className = "slot-customer"; customer.textContent = slotBookings.map(b => b.nome_pubblico).filter(Boolean).join(" · "); button.appendChild(customer);
+      }
     } else if (isPast || !bookingsEnabled || isDateClosed(bookingDate)) {
       button.classList.add("past"); button.disabled = true;
       const status = document.createElement("span"); status.className = "slot-status"; status.textContent = "Non disponibile"; button.appendChild(status);
@@ -653,7 +663,7 @@ async function createBooking() {
   }
   if (!nomeCliente || !telefono || !documentoNumero || !documentoData || !documentoRilasciatoDa) return showMessage("Compila tutti i dati obbligatori, compresi quelli della carta d’identità.", "warning");
   if (!/^3\d{2} \d{3} \d{4}$/.test(telefono)) return showMessage("Inserisci un numero di cellulare italiano valido, ad esempio 328 673 9425.", "error");
-  if (!validateIdentityCardNumber(documentoNumero)) return showMessage("Il numero della Carta d’Identità Elettronica non è valido. Usa il formato CA12345AA.", "error");
+  if (!validateIdentityCardNumber(documentoNumero)) return showMessage("Il numero della Carta d’Identità Elettronica non è valido. Inserisci due lettere, cinque cifre e due lettere.", "error");
   if (documentoData > localTodayIso()) return showMessage("La data di rilascio della carta d’identità non può essere futura.", "error");
   if (!municipalitiesReady) return showMessage("L’elenco dei Comuni non è stato caricato. Aggiorna la pagina e riprova.", "error");
   if (!validateMunicipality(documentoRilasciatoDa)) return showMessage("Seleziona un Comune reale dall’elenco proposto.", "error");
@@ -682,6 +692,8 @@ async function createBooking() {
     prenotaButton.disabled = false;
     prenotaButton.textContent = "Conferma prenotazione";
     const msg = String(error.message || "");
+    if (msg.includes("ORARIO_INVERNALE_CHIUSO")) { await loadSlots(); return showMessage("Orario invernale: il campo chiude alle 18:00. Seleziona un altro orario.", "error"); }
+    if (msg.includes("DOCUMENTO_NON_CONVALIDATO")) return showMessage("Documento non convalidato. Controlla i dati inseriti o contatta il gestore.", "error");
     if (msg.includes("LIMITE_SETTIMANALE")) return showMessage(`Hai già effettuato due prenotazioni per questa settimana. Per modifiche o annullamenti telefona al ${APP_CONFIG.CONTACT_PHONE_DISPLAY}.`, "error");
     if (msg.includes("ORARIO_OCCUPATO") || msg.includes("MEZZI_CAMPI_COMPLETI") || error.code === "23505") { await loadSlots(); return showMessage("La disponibilità di questo orario è appena cambiata. Seleziona nuovamente una fascia.", "error"); }
     if (msg.includes("PRENOTAZIONI_SOSPESE")) return showMessage("Le prenotazioni sono temporaneamente sospese.", "error");

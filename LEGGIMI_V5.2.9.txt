@@ -1,0 +1,1 @@
+V5.2.9 — Solo calcetto. Caricare i file nel repository prenotazione-calcetto-v5. Nessuna migrazione SQL. Orario invernale letto dal database condiviso. Test PWA su telefono dopo pubblicazione. Non eseguire gli SQL storici.
