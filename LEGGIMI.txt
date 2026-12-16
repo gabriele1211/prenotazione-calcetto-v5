@@ -1,21 +1,13 @@
-CORREZIONE COMUNI - VERSIONE 4.0.1
+V5.2.11 — SOLO CALCETTO — CHIUSURE PROGRAMMATE
 
-Il database completo dei Comuni era già caricato.
-Il problema era nell'ordine della ricerca: il programma si fermava dopo
-12 risultati contenenti la parola "ROMA", prima di arrivare al Comune "Roma".
+CHIUSURE
+L’Area Gestore ora dispone di quattro periodi indipendenti: estivo, natalizio, pasquale e generico. Ogni periodo ha date Dal/Al e un messaggio facoltativo per i clienti. Un solo pulsante salva tutti i periodi. Le date iniziale e finale devono essere entrambe compilate; la data finale non può precedere quella iniziale.
+
+PLANNING CLIENTE
+Per tutte e quattro le chiusure, il planning mostra le fasce orarie e le marca come non disponibili. Il messaggio dedicato viene mostrato anche quando il testo personalizzato è vuoto, usando un testo automatico con il nome del periodo e le date. Il pulsante di prenotazione resta disabilitato e Supabase blocca l’inserimento.
 
 INSTALLAZIONE
-1. Apri la repository prenotazione-calcetto-v4 su GitHub.
-2. Entra nella cartella js.
-3. Sostituisci js/cliente.js con quello contenuto in questo archivio.
-4. Conferma il commit.
-5. Attendi GitHub Pages e premi Ctrl+F5 sul sito.
+Caricare nel repository della versione solo Calcetto il contenuto della cartella del pacchetto, mantenendo le sottocartelle. Pubblicare il commit e attendere GitHub Pages; poi ricaricare il sito per aggiornare la cache PWA.
 
-La chiave della cache è stata aggiornata, così il browser ricaricherà
-l'intero archivio invece di usare la vecchia copia memorizzata.
-
-DOPO L'AGGIORNAMENTO
-Scrivendo "roma" devono comparire prima:
-- Roma
-- eventuali altri Comuni che iniziano con Roma
-e successivamente i Comuni che contengono la parola.
+SUPABASE
+La versione solo Calcetto usa il progetto Supabase già collegato. Nel progetto Ex Velodromo sono già presenti le colonne dei quattro periodi e il trigger che blocca le nuove prenotazioni. Non eseguire SQL per questo aggiornamento. Il file sql/08_chiusure_programmate_multiple.sql è incluso solo per installazioni Supabase autonome che non hanno ancora le colonne e il trigger; eseguirlo una sola volta.

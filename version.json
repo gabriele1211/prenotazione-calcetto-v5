@@ -1,12 +1,14 @@
 {
-  "latest": "5.3.0",
+  "latest": "5.2.11",
   "minimum": "5.0.0",
   "mandatory": true,
-  "title": "Aggiornamento V5.3.0",
-  "message": "Allineamento funzioni comuni Calcetto",
+  "title": "Aggiornamento V5.2.11 — Chiusure programmate",
+  "message": "Aggiunte le chiusure natalizia, pasquale e generica. Le quattro chiusure disabilitano tutte le fasce orarie del planning.",
   "notes": [
-    "Layout e controlli comuni",
-    "Identità PWA invariata"
+    "Chiusure estiva, natalizia, pasquale e generica: ciascuna con date Dal/Al e messaggio dedicato.",
+    "Un solo salvataggio aggiorna i quattro periodi e mostra conferma soltanto dopo l’aggiornamento Supabase.",
+    "Per ogni giorno chiuso il planning mostra tutte le fasce come non disponibili.",
+    "Aggiornata la cache PWA per caricare la nuova versione."
   ],
   "url": "https://gabriele1211.github.io/prenotazione-calcetto-v5/",
   "remind_after_hours": 24

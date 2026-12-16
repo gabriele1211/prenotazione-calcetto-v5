@@ -1,0 +1,13 @@
+V5.2.11 — SOLO CALCETTO — CHIUSURE PROGRAMMATE
+
+CHIUSURE
+L’Area Gestore ora dispone di quattro periodi indipendenti: estivo, natalizio, pasquale e generico. Ogni periodo ha date Dal/Al e un messaggio facoltativo per i clienti. Un solo pulsante salva tutti i periodi. Le date iniziale e finale devono essere entrambe compilate; la data finale non può precedere quella iniziale.
+
+PLANNING CLIENTE
+Per tutte e quattro le chiusure, il planning mostra le fasce orarie e le marca come non disponibili. Il messaggio dedicato viene mostrato anche quando il testo personalizzato è vuoto, usando un testo automatico con il nome del periodo e le date. Il pulsante di prenotazione resta disabilitato e Supabase blocca l’inserimento.
+
+INSTALLAZIONE
+Caricare nel repository della versione solo Calcetto il contenuto della cartella del pacchetto, mantenendo le sottocartelle. Pubblicare il commit e attendere GitHub Pages; poi ricaricare il sito per aggiornare la cache PWA.
+
+SUPABASE
+La versione solo Calcetto usa il progetto Supabase già collegato. Nel progetto Ex Velodromo sono già presenti le colonne dei quattro periodi e il trigger che blocca le nuove prenotazioni. Non eseguire SQL per questo aggiornamento. Il file sql/08_chiusure_programmate_multiple.sql è incluso solo per installazioni Supabase autonome che non hanno ancora le colonne e il trigger; eseguirlo una sola volta.
